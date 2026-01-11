@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Applications - DVLA R DASU</title>
+    <style>
+        /* Same exact styles as previous pages */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); height: 100vh; overflow: hidden; }
+        .app-container { display: flex; height: 100vh; }
+        .sidebar { width: 240px; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-right: 1px solid rgba(0,0,0,0.05); padding: 30px 20px; display: flex; flex-direction: column; gap: 12px; }
+        .sidebar-item { padding: 12px 16px; border-radius: 12px; cursor: pointer; transition: all 0.3s ease; font-weight: 500; color: #666; display: flex; align-items: center; gap: 12px; font-size: 14px; }
+        .sidebar-item:hover, .sidebar-item.active { background: linear-gradient(135deg, #00d4aa 0%, #00a085 100%); color: white; transform: translateX(4px); }
+        .sidebar-item svg { width: 20px; height: 20px; }
+        .main-content { flex: 1; padding: 40px; overflow-y: auto; }
+        .header { display: flex; align-items: center; gap: 16px; margin-bottom: 30px; }
+        .logo { width: 50px; height: 50px; background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; position: relative; }
+        .logo::before { content: '🏛️'; font-size: 24px; }
+        .header-title { font-size: 20px; font-weight: 700; color: #006644; margin: 0; }
+        
+        /* New Applications specific styles */
+        .table-container { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(20px); border-radius: 20px; padding: 32px; border: 1px solid rgba(0,0,0,0.05); box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .table-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .status-filters { display: flex; gap: 12px; }
+        .status-btn { padding: 8px 16px; border: 1px solid #e1e5e9; background: white; border-radius: 20px; cursor: pointer; font-size: 13px; transition: all 0.3s ease; }
+        .status-btn.active { background: #00d4aa; color: white; border-color: #00d4aa; }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        th, td { padding: 16px 12px; text-align: left; border-bottom: 1px solid rgba(0,0,0,0.05); }
+        th { font-weight: 600; color: #333; background: rgba(0,212,170,0.05); }
+        .status { padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+        .status.pending { background: #fff3cd; color: #856404; }
+        .status.in-process { background: #d1ecf1; color: #0c5460; }
+        .status.approved { background: #d4edda; color: #155724; }
+        .action-btn { padding: 6px 12px; border: none; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 600; transition: all 0.3s ease; }
+        .action-btn.view { background: #007bff; color: white; }
+        .action-btn.approve { background: #28a745; color: white; }
+        .action-btn.reject { background: #dc3545; color: white; }
+        @media (max-width: 768px) { .app-container { flex-direction: column; } .sidebar { width: 100%; height: auto; flex-direction: row; overflow-x: auto; padding: 20px; } .main-content { padding: 20px; } table { font-size: 12px; } th, td { padding: 12px 8px; } }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <nav class="sidebar">
+            <a href="index.html"><div class="sidebar-item">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/>
+                </svg>
+                Dashboard
+            </div></a>
+            <a href="new_applications_page.html"><div class="sidebar-item active">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.88 2 1.99 2H19c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5-6l-4 4-2-2-.9.9 2.9 2.9L20 9l-.9-.9z"/>
+                </svg>
+                New Applications
+            </div></a>
+            <a href="reports_page.html"><div class="sidebar-item">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 3H4.99c-1.11 0-1.98.9-1.98 2L3 19c0 1.1.88 2 1.99 2H19c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 12h-4c0 1.66-1.35 3-3 3s-3-1.34-3-3H4.99V5H19v10zm-3-5h-2V7h-4v3H8l4 4 4-4z"/>
+                </svg>
+                Reports
+            </div></a>
+            <a href="duplicate_detection_page.html"><div class="sidebar-item">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                </svg>
+                Duplicate Detection
+            </div></a>
+            <a href="settings_page.html"><div class="sidebar-item">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
+                </svg>
+                Settings
+            </div></a>
+        </nav>
+        <main class="main-content" >
+            <div class="header">
+                <div class="logo"></div>
+                <h1 class="header-title">New Applications</h1>
+            </div>
+            <div class="table-container stat-card">
+                <div class="table-header">
+                    <h2 style="font-size: 18px; color: #333; margin: 0;">Recent Applications (150 total)</h2>
+                    <div class="status-filters">
+                        <div class="status-btn active">All</div>
+                        <div class="status-btn">Pending</div>
+                        <div class="status-btn">In Process</div>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Application ID</th>
+                            <th>Applicant Name</th>
+                            <th>Vehicle Reg</th>
+                            <th>Date Submitted</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>APP-001234</td>
+                            <td>John Mensah</td>
+                            <td>ABC-123</td>
+                            <td>2026-01-03</td>
+                            <td><span class="status pending">Pending</span></td>
+                            <td>
+                                <button class="action-btn view">View</button>
+                                <button class="action-btn approve">Approve</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>APP-001235</td>
+                            <td>Mary Agyei</td>
+                            <td>XYZ-456</td>
+                            <td>2026-01-02</td>
+                            <td><span class="status in-process">In Process</span></td>
+                            <td>
+                                <button class="action-btn view">View</button>
+                                <button class="action-btn reject">Reject</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>APP-001236</td>
+                            <td>Kwame Boateng</td>
+                            <td>DEF-789</td>
+                            <td>2026-01-01</td>
+                            <td><span class="status approved">Approved</span></td>
+                            <td><button class="action-btn view">View</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <script>
+        // Sidebar navigation (same as previous)
+        document.querySelectorAll('.sidebar-item').forEach(item => {
+            item.addEventListener('click', function() { document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active')); this.classList.add('active'); });
+        });
+        // Status filter functionality
+        document.querySelectorAll('.status-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.status-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        // Action buttons
+        document.querySelectorAll('.action-btn').forEach(btn => {
+            btn.addEventListener('click', function() { alert(`${this.textContent} clicked for this application!`); });
+        });
+        
+
+
+
+
+
+        // Animate on scroll
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        document.querySelectorAll('.stat-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
